@@ -35,6 +35,10 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   get: ^4.7.3
+  shared:
+    path: /Users/mh/Documents/Default Project/tennis_scoreboard/shared
+  web_socket_channel: ^3.0.3
+  persian_fonts: ^1.0.6
 
 dev_dependencies:
   flutter_test:

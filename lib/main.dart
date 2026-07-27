@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tennis_scoreboard/view/home.view.dart';
+import 'package:tennis_scoreboard/view/score.view.dart';
+import 'controller/websocket.controller.dart';
 
 void main() {
+  Get.put(WebSocketController(), permanent: true);
   runApp(const MyApp());
 }
 
@@ -32,7 +35,8 @@ class MyApp extends StatelessWidget {
         dividerColor: Colors.grey,
       ),
       getPages: [
-        GetPage(name: "/", page: ()=>HomeView())
+        GetPage(name: "/", page: ()=>HomeView()),
+        GetPage(name: "/score", page: ()=>ScoreView())
       ],
 
     );

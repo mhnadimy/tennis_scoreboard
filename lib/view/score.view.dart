@@ -133,16 +133,52 @@ class ScoreView extends StatelessWidget {
                 ],
               ),
             ),
-            ElevatedButton(
-              onPressed: () {
-                controller.wsController.recordPoint(
-                  winnerId: controller.wsController.matchConfig!.player1.id,
-                  pointType: PointType.ace,
-                  serveNumber: ServeNumber.first,
-                  serverId: controller.wsController.serverId,
-                );
-              },
-              child: Text("Add Point"),
+            Expanded(
+              flex: 2,
+              child: GridView.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 2.5,
+                  crossAxisSpacing: 6,
+                  mainAxisSpacing: 6,
+                ),
+                itemCount: controller.pointTypes.length,
+                itemBuilder: (context, index) {
+                  final type = controller.pointTypes[index];
+                  return GestureDetector(
+                    onTap: () => controller.selcetPoint(type),
+                    child: Obx(() {
+                      final isSelected = controller.selectedPoint.value == type;
+                      return Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? controller.getPointTypeColor(type)
+                              : Colors.grey[800],
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: controller.selectedPoint.value == type
+                                ? Colors.white
+                                : Colors.grey[600]!,
+                            width: isSelected ? 2 : 1,
+                          ),
+                        ),
+                        child: Center(
+                          child: Text(
+                            type.displayName,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: isSelected ? Colors.white : Colors.grey,
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+                  );
+                },
+              ),
             ),
           ],
         ),

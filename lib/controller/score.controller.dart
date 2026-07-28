@@ -1,9 +1,29 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shared/shared.dart';
 import 'package:tennis_scoreboard/controller/websocket.controller.dart';
 
 class ScoreController extends GetxController {
   final WebSocketController wsController = Get.find<WebSocketController>();
   bool _isReconnecting = false;
+  RxList<PointType> pointTypes = <PointType>[
+    PointType.ace,
+    PointType.winner,
+    PointType.serviceWinner,
+    PointType.returnWinner,
+    PointType.unforcedError,
+    PointType.forcedError,
+    PointType.doubleFault,
+    PointType.netPointWon,
+    PointType.netPointLost,
+    PointType.other,
+  ].obs;
+
+  Rx<PointType?> selectedPoint = Rx<PointType?>(null);
+  Rx<ServeNumber> serveNumber = ServeNumber.first.obs;
+  RxInt winnerId = 0.obs;
 
   @override
   void onInit() {
@@ -17,5 +37,35 @@ class ScoreController extends GetxController {
         });
       }
     });
+  }
+
+  void selcetPoint(PointType type){
+    selectedPoint.value = type;
+    print(selectedPoint.value);
+  }
+
+  Color getPointTypeColor(PointType type) {
+    switch (type) {
+      case PointType.ace:
+        return Colors.green;
+      case PointType.winner:
+        return Colors.blue;
+      case PointType.unforcedError:
+        return Colors.red;
+      case PointType.forcedError:
+        return Colors.orange;
+      case PointType.doubleFault:
+        return Colors.deepPurple;
+      case PointType.serviceWinner:
+        return Colors.teal;
+      case PointType.returnWinner:
+        return Colors.indigo;
+      case PointType.netPointWon:
+        return Colors.cyan;
+      case PointType.netPointLost:
+        return Colors.pink;
+      case PointType.other:
+        return Colors.grey;
+    }
   }
 }

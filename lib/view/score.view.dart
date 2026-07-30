@@ -147,7 +147,7 @@ class ScoreView extends StatelessWidget {
                       return _playerNameCard(
                         controller.wsController.matchConfig?.player1.name ??
                             "",
-                        controller.winnerId.value == controller.wsController.matchConfig!.player1.id ? Colors.blue : Colors.grey,
+                        controller.winnerId.value == controller.wsController.matchConfig!.player1.id ? Colors.blue.shade200 : Colors.grey,
                       );
                     }),
                   ),
@@ -161,7 +161,7 @@ class ScoreView extends StatelessWidget {
                       return _playerNameCard(
                         controller.wsController.matchConfig?.player2.name ??
                             "",
-                        controller.winnerId.value == controller.wsController.matchConfig!.player2.id ? Colors.blue : Colors.grey,
+                        controller.winnerId.value == controller.wsController.matchConfig!.player2.id ? Colors.blue.shade200 : Colors.grey,
                       );
                     }),
                   ),

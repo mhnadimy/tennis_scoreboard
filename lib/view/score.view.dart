@@ -79,18 +79,22 @@ class ScoreView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Expanded(
-                        child: _playerNameCard(
-                          controller.wsController.matchConfig?.player1.name ??
-                              "",
-                          Colors.blue,
+                        child: Obx(
+                          () => _playerNameCard(
+                            controller.wsController.matchConfig?.player1.name ??
+                                "",
+                            Colors.blue,
+                          ),
                         ),
                       ),
                       Text("VS", style: Get.textTheme.headlineSmall),
                       Expanded(
-                        child: _playerNameCard(
-                          controller.wsController.matchConfig?.player2.name ??
-                              "",
-                          Colors.red,
+                        child: Obx(
+                          () => _playerNameCard(
+                            controller.wsController.matchConfig?.player2.name ??
+                                "",
+                            Colors.red,
+                          ),
                         ),
                       ),
                     ],
@@ -283,8 +287,8 @@ class ScoreView extends StatelessWidget {
                       onPressed: !controller.wsController.isConnected.value
                           ? null
                           : () {
-                        controller.recordPoint();
-                      },
+                              controller.recordPoint();
+                            },
                       icon: const Icon(Icons.check, size: 16),
                       label: const Text('Record Point'),
                       style: ElevatedButton.styleFrom(

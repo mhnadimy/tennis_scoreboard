@@ -39,6 +39,9 @@ class ScoreController extends GetxController {
     });
   }
 
+  void setWinnerId(int id){
+    winnerId.value = id;
+  }
   void selcetPoint(PointType type){
     selectedPoint.value = type;
     print(selectedPoint.value);

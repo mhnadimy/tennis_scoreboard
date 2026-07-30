@@ -133,6 +133,41 @@ class ScoreView extends StatelessWidget {
                 ],
               ),
             ),
+            Padding(padding: EdgeInsets.all(8),child: Text("Winner :",style: Get.textTheme.titleMedium,),),
+            Row(
+              spacing: 10,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: (){
+                      controller.setWinnerId(controller.wsController.matchConfig!.player1.id);
+                    },
+                    child: Obx((){
+                      return _playerNameCard(
+                        controller.wsController.matchConfig?.player1.name ??
+                            "",
+                        controller.winnerId.value == controller.wsController.matchConfig!.player1.id ? Colors.blue : Colors.grey,
+                      );
+                    }),
+                  ),
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: (){
+                      controller.setWinnerId(controller.wsController.matchConfig!.player2.id);
+                    },
+                    child: Obx((){
+                      return _playerNameCard(
+                        controller.wsController.matchConfig?.player2.name ??
+                            "",
+                        controller.winnerId.value == controller.wsController.matchConfig!.player2.id ? Colors.blue : Colors.grey,
+                      );
+                    }),
+                  ),
+                ),
+              ],
+            ),
             Expanded(
               flex: 2,
               child: GridView.builder(
@@ -180,6 +215,36 @@ class ScoreView extends StatelessWidget {
                 },
               ),
             ),
+            Padding(
+              padding: EdgeInsets.all(8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Obx(()=>ElevatedButton.icon(
+                    onPressed: !controller.wsController.isConnected.value ? null:(){},
+                    icon: const Icon(Icons.check, size: 16),
+                    label: const Text('Record Point'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4CAF50),
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: Colors.grey[700],
+                      padding: const EdgeInsets.symmetric(vertical: 14,horizontal: 12),
+                    ),
+                  )),
+                  ElevatedButton.icon(
+                    onPressed: (){},
+                    icon: const Icon(Icons.check, size: 16),
+                    label: const Text('Undo Point'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.grey,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: Colors.grey[700],
+                      padding: const EdgeInsets.symmetric(vertical: 14,horizontal: 12),
+                    ),
+                  ),
+                ],
+              ),
+            )
           ],
         ),
       ),

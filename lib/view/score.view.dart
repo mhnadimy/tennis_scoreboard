@@ -44,6 +44,7 @@ class ScoreView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Server Connection Status
             Obx(
               () => Container(
                 margin: EdgeInsets.symmetric(horizontal: 12),
@@ -57,6 +58,7 @@ class ScoreView extends StatelessWidget {
                 ),
               ),
             ),
+            // Logo
             Center(
               child: Image.asset(
                 "assets/nova.png",
@@ -64,7 +66,10 @@ class ScoreView extends StatelessWidget {
                 width: 300,
               ),
             ),
+
             SizedBox(height: 20),
+
+            // ScoreBoard Section
             Expanded(
               child: Column(
                 spacing: 12,
@@ -133,35 +138,88 @@ class ScoreView extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(padding: EdgeInsets.all(8),child: Text("Winner :",style: Get.textTheme.titleMedium,),),
+            // Player Selection
+            Padding(
+              padding: EdgeInsets.all(8),
+              child: Text("Winner :", style: Get.textTheme.titleMedium),
+            ),
             Row(
               spacing: 10,
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: (){
-                      controller.setWinnerId(controller.wsController.matchConfig!.player1.id);
+                    onTap: () {
+                      controller.setWinnerId(
+                        controller.wsController.matchConfig!.player1.id,
+                      );
                     },
-                    child: Obx((){
+                    child: Obx(() {
                       return _playerNameCard(
-                        controller.wsController.matchConfig?.player1.name ??
-                            "",
-                        controller.winnerId.value == controller.wsController.matchConfig!.player1.id ? Colors.blue.shade200 : Colors.grey,
+                        controller.wsController.matchConfig?.player1.name ?? "",
+                        controller.winnerId.value ==
+                                controller.wsController.matchConfig!.player1.id
+                            ? Colors.blue.shade200
+                            : Colors.grey,
                       );
                     }),
                   ),
                 ),
                 Expanded(
                   child: GestureDetector(
-                    onTap: (){
-                      controller.setWinnerId(controller.wsController.matchConfig!.player2.id);
+                    onTap: () {
+                      controller.setWinnerId(
+                        controller.wsController.matchConfig!.player2.id,
+                      );
                     },
-                    child: Obx((){
+                    child: Obx(() {
                       return _playerNameCard(
-                        controller.wsController.matchConfig?.player2.name ??
-                            "",
-                        controller.winnerId.value == controller.wsController.matchConfig!.player2.id ? Colors.blue.shade200 : Colors.grey,
+                        controller.wsController.matchConfig?.player2.name ?? "",
+                        controller.winnerId.value ==
+                                controller.wsController.matchConfig!.player2.id
+                            ? Colors.blue.shade200
+                            : Colors.grey,
+                      );
+                    }),
+                  ),
+                ),
+              ],
+            ),
+            // Serv Selection
+            Padding(
+              padding: EdgeInsets.all(8),
+              child: Text("Serve :", style: Get.textTheme.titleMedium),
+            ),
+            Row(
+              spacing: 10,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.setServer(ServeNumber.first);
+                    },
+                    child: Obx(() {
+                      return _playerNameCard(
+                        "1st Server",
+                        controller.serveNumber.value == ServeNumber.first
+                            ? Colors.blue.shade400
+                            : Colors.grey,
+                      );
+                    }),
+                  ),
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.setServer(ServeNumber.second);
+                    },
+                    child: Obx(() {
+                      return _playerNameCard(
+                        "2nd Serve",
+                        controller.serveNumber.value == ServeNumber.second
+                            ? Colors.blue.shade400
+                            : Colors.grey,
                       );
                     }),
                   ),
@@ -220,31 +278,41 @@ class ScoreView extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Obx(()=>ElevatedButton.icon(
-                    onPressed: !controller.wsController.isConnected.value ? null:(){},
-                    icon: const Icon(Icons.check, size: 16),
-                    label: const Text('Record Point'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF4CAF50),
-                      foregroundColor: Colors.white,
-                      disabledBackgroundColor: Colors.grey[700],
-                      padding: const EdgeInsets.symmetric(vertical: 14,horizontal: 12),
+                  Obx(
+                    () => ElevatedButton.icon(
+                      onPressed: !controller.wsController.isConnected.value
+                          ? null
+                          : () {},
+                      icon: const Icon(Icons.check, size: 16),
+                      label: const Text('Record Point'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF4CAF50),
+                        foregroundColor: Colors.white,
+                        disabledBackgroundColor: Colors.grey[700],
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 14,
+                          horizontal: 12,
+                        ),
+                      ),
                     ),
-                  )),
+                  ),
                   ElevatedButton.icon(
-                    onPressed: (){},
+                    onPressed: () {},
                     icon: const Icon(Icons.check, size: 16),
                     label: const Text('Undo Point'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.grey,
                       foregroundColor: Colors.white,
                       disabledBackgroundColor: Colors.grey[700],
-                      padding: const EdgeInsets.symmetric(vertical: 14,horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 12,
+                      ),
                     ),
                   ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),

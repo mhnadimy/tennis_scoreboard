@@ -24,7 +24,6 @@ class ScoreController extends GetxController {
   Rx<PointType?> selectedPoint = Rx<PointType?>(null);
   Rx<ServeNumber> serveNumber = ServeNumber.first.obs;
   RxInt winnerId = 0.obs;
-
   @override
   void onInit() {
     super.onInit();
@@ -39,6 +38,9 @@ class ScoreController extends GetxController {
     });
   }
 
+  void setServer(ServeNumber serve){
+    serveNumber.value = serve;
+  }
   void setWinnerId(int id){
     winnerId.value = id;
   }

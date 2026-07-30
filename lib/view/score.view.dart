@@ -282,7 +282,9 @@ class ScoreView extends StatelessWidget {
                     () => ElevatedButton.icon(
                       onPressed: !controller.wsController.isConnected.value
                           ? null
-                          : () {},
+                          : () {
+                        controller.recordPoint();
+                      },
                       icon: const Icon(Icons.check, size: 16),
                       label: const Text('Record Point'),
                       style: ElevatedButton.styleFrom(
@@ -297,7 +299,9 @@ class ScoreView extends StatelessWidget {
                     ),
                   ),
                   ElevatedButton.icon(
-                    onPressed: () {},
+                    onPressed: () {
+                      controller.undoPoint();
+                    },
                     icon: const Icon(Icons.check, size: 16),
                     label: const Text('Undo Point'),
                     style: ElevatedButton.styleFrom(

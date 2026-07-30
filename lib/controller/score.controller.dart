@@ -24,6 +24,7 @@ class ScoreController extends GetxController {
   Rx<PointType?> selectedPoint = Rx<PointType?>(null);
   Rx<ServeNumber> serveNumber = ServeNumber.first.obs;
   RxInt winnerId = 0.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -38,13 +39,15 @@ class ScoreController extends GetxController {
     });
   }
 
-  void setServer(ServeNumber serve){
+  void setServer(ServeNumber serve) {
     serveNumber.value = serve;
   }
-  void setWinnerId(int id){
+
+  void setWinnerId(int id) {
     winnerId.value = id;
   }
-  void selcetPoint(PointType type){
+
+  void selcetPoint(PointType type) {
     selectedPoint.value = type;
     print(selectedPoint.value);
   }
@@ -72,5 +75,18 @@ class ScoreController extends GetxController {
       case PointType.other:
         return Colors.grey;
     }
+  }
+
+  void recordPoint() {
+    wsController.recordPoint(
+      winnerId: winnerId.value,
+      pointType: selectedPoint.value!,
+      serveNumber: serveNumber.value,
+      serverId: wsController.serverId,
+    );
+  }
+
+  void undoPoint() {
+    wsController.sendMessage(WSMessage.undoPointMessage());
   }
 }

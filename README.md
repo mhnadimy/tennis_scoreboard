@@ -1,6 +1,6 @@
 # tennis_scoreboard
 
-tennis scoreboard
+NovaCup Tennis Event ScoreBoard
 
 ## Getting Started
 

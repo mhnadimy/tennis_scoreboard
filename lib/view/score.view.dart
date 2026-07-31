@@ -66,18 +66,25 @@ class ScoreView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Server Connection Status
-            Obx(
-              () => Container(
-                margin: EdgeInsets.symmetric(horizontal: 12),
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: controller.wsController.isConnected.value
-                      ? Colors.green
-                      : Colors.red,
+            Row(
+              children: [
+                IconButton(onPressed: (){
+                  Get.offAndToNamed("/");
+                }, icon: Icon(Icons.arrow_back_ios)),
+                Obx(
+                      () => Container(
+                    margin: EdgeInsets.symmetric(horizontal: 12),
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: controller.wsController.isConnected.value
+                          ? Colors.green
+                          : Colors.red,
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
             // Logo
             Center(
@@ -88,10 +95,9 @@ class ScoreView extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 20),
-
             // ScoreBoard Section
-            Expanded(
+            Container(
+              margin: EdgeInsets.symmetric(vertical: 9),
               child: Column(
                 spacing: 12,
                 children: [
@@ -262,7 +268,6 @@ class ScoreView extends StatelessWidget {
               ],
             ),
             Expanded(
-              flex: 2,
               child: GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,

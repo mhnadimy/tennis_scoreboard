@@ -25,29 +25,59 @@ class HomeView extends StatelessWidget {
                         width: 300,
                       ),
                     ),
-                    controller.wsController.matchConfig != null ? ElevatedButton.icon(
-                      onPressed: () {
-                        if(controller.wsController.matchConfig != null){
-                          Get.offAndToNamed("/score");
-                        }
-                      },
-                      icon: const Icon(Icons.sports_tennis),
-                      label: const Text('Start Match'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2196F3),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 32,
-                          vertical: 16,
-                        ),
-                      ),
-                    ) : Column(
-                      spacing: 10,
-                      children: [
-                        Text("Looking For Match",style: Get.textTheme.bodyMedium,),
-                        CircularProgressIndicator.adaptive()
-                      ],
-                    )
+                    controller.wsController.matchConfig != null
+                        ? Column(
+                            spacing: 8,
+                            children: [
+                              ElevatedButton.icon(
+                                onPressed: () {
+                                  if (controller.wsController.matchConfig !=
+                                      null) {
+                                    Get.toNamed("/score");
+                                  }
+                                },
+                                icon: const Icon(Icons.sports_tennis),
+                                label: const Text('Start Match'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFF2196F3),
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 32,
+                                    vertical: 16,
+                                  ),
+                                ),
+                              ),
+                              ElevatedButton.icon(
+                                onPressed: () {
+                                  if (controller.wsController.matchConfig !=
+                                      null) {
+                                    Get.toNamed("/statistic");
+                                  }
+                                },
+                                icon: const Icon(Icons.bar_chart),
+                                label: const Text('Match Statistic'),
+                                style: ElevatedButton.styleFrom(
+                                  // backgroundColor: const Color(0xFF2196F3),
+                                  backgroundColor: Colors.red,
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 32,
+                                    vertical: 16,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            spacing: 10,
+                            children: [
+                              Text(
+                                "Looking For Match",
+                                style: Get.textTheme.bodyMedium,
+                              ),
+                              CircularProgressIndicator.adaptive(),
+                            ],
+                          ),
                   ],
                 )
               : DisconnectWidget(),

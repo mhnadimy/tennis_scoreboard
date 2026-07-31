@@ -23,6 +23,11 @@ class WebSocketController extends GetxController {
 
   MatchStats? get matchStats => _stats;
 
+  RxBool _isMatchFinished = false.obs;
+
+  RxBool get isMatchFinished => _isMatchFinished;
+
+
   int get serverId => _currentServerId.value;
 
   @override
@@ -47,17 +52,22 @@ class WebSocketController extends GetxController {
     switch (message.type) {
       case MessageType.matchSetup:
         _config.value = MatchConfig.fromJson(message.data!);
+        _isMatchFinished.value = false;
         break;
       case MessageType.scoreUpdate:
         final data = message.data!;
         _score.value = TennisScore.fromJson(
           data['score'] as Map<String, dynamic>,
         );
-
         _currentServerId.value = data['serverId'] as int;
         break;
       case MessageType.matchStats:
         _stats = MatchStats.fromJson(message.data!);
+      case MessageType.error:
+        print("Error detected");
+        break;
+      case MessageType.matchEnd:
+        _isMatchFinished.value = true;
       default:
         break;
     }

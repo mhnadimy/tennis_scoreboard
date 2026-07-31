@@ -8,21 +8,42 @@ class ScoreView extends StatelessWidget {
 
   final controller = Get.put(ScoreController());
 
-  _playerNameCard(String name, Color color) {
-    return Container(
-      padding: EdgeInsets.all(4),
-      margin: EdgeInsets.all(4),
-      height: 50,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: color,
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        name,
-        overflow: TextOverflow.ellipsis,
-        style: Get.textTheme.headlineSmall?.copyWith(color: Colors.black),
-      ),
+  _playerNameCard(String name, Color color, {bool serving = false}) {
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.all(4),
+          margin: EdgeInsets.all(4),
+          height: 50,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: color,
+          ),
+          alignment: Alignment.center,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (serving)
+                Container(
+                  margin: EdgeInsets.all(4),
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: Colors.greenAccent,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              Text(
+                name,
+                overflow: TextOverflow.ellipsis,
+                style: Get.textTheme.headlineSmall?.copyWith(
+                  color: Colors.black,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -81,19 +102,23 @@ class ScoreView extends StatelessWidget {
                       Expanded(
                         child: Obx(
                           () => _playerNameCard(
-                            controller.wsController.matchConfig?.player1.name ??
-                                "",
+                            controller.wsController.matchConfig!.player1.name,
                             Colors.blue,
+                            serving:
+                                controller.wsController.serverId ==
+                                controller.wsController.matchConfig!.player1.id,
                           ),
                         ),
                       ),
                       Text("VS", style: Get.textTheme.headlineSmall),
                       Expanded(
                         child: Obx(
-                          () => _playerNameCard(
-                            controller.wsController.matchConfig?.player2.name ??
-                                "",
-                            Colors.red,
+                          () => Container(
+                            child: _playerNameCard(
+                              controller.wsController.matchConfig!.player2.name,
+                              Colors.red,
+                                serving: controller.wsController.serverId == controller.wsController.matchConfig!.player2.id
+                            ),
                           ),
                         ),
                       ),
@@ -282,23 +307,26 @@ class ScoreView extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Obx(
-                    () => ElevatedButton.icon(
-                      onPressed: !controller.wsController.isConnected.value
-                          ? null
-                          : () {
-                              controller.recordPoint();
-                            },
-                      icon: const Icon(Icons.check, size: 16),
-                      label: const Text('Record Point'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF4CAF50),
-                        foregroundColor: Colors.white,
-                        disabledBackgroundColor: Colors.grey[700],
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 14,
-                          horizontal: 12,
-                        ),
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      if (controller.wsController.isConnected.value) {
+                        controller.recordPoint();
+                      } else {
+                        Get.snackbar(
+                          "Connection Error",
+                          "Can not connect to the server",
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.check, size: 16),
+                    label: const Text('Record Point'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4CAF50),
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: Colors.grey[700],
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 12,
                       ),
                     ),
                   ),

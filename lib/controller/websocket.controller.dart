@@ -17,12 +17,12 @@ class WebSocketController extends GetxController {
   MatchStats? _stats;
   RxInt _currentServerId = 1.obs;
 
-
   MatchConfig? get matchConfig => _config.value;
 
   TennisScore? get tennisScore => _score.value;
 
   MatchStats? get matchStats => _stats;
+
   int get serverId => _currentServerId.value;
 
   @override
@@ -50,7 +50,9 @@ class WebSocketController extends GetxController {
         break;
       case MessageType.scoreUpdate:
         final data = message.data!;
-        _score.value = TennisScore.fromJson(data['score'] as Map<String, dynamic>);
+        _score.value = TennisScore.fromJson(
+          data['score'] as Map<String, dynamic>,
+        );
 
         _currentServerId.value = data['serverId'] as int;
         break;
@@ -88,15 +90,22 @@ class WebSocketController extends GetxController {
     required int serverId,
     String? notes,
   }) {
-    sendMessage(WSMessage.recordPointMessage(
-      winnerId: winnerId,
-      pointType: pointType,
-      serveNumber: serveNumber,
-      serverId: serverId,
-      notes: notes,
-    ));
+    sendMessage(
+      WSMessage.recordPointMessage(
+        winnerId: winnerId,
+        pointType: pointType,
+        serveNumber: serveNumber,
+        serverId: serverId,
+        notes: notes,
+      ),
+    );
   }
 
+  void setOnServPlayer(int playerId) {
+    sendMessage(
+      WSMessage(type: MessageType.setServer, data: {"serverId": playerId}),
+    );
+  }
 
   @override
   void onClose() {

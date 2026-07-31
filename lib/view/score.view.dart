@@ -117,7 +117,13 @@ class ScoreView extends StatelessWidget {
                             child: _playerNameCard(
                               controller.wsController.matchConfig!.player2.name,
                               Colors.red,
-                                serving: controller.wsController.serverId == controller.wsController.matchConfig!.player2.id
+                              serving:
+                                  controller.wsController.serverId ==
+                                  controller
+                                      .wsController
+                                      .matchConfig!
+                                      .player2
+                                      .id,
                             ),
                           ),
                         ),
@@ -334,10 +340,32 @@ class ScoreView extends StatelessWidget {
                     onPressed: () {
                       controller.undoPoint();
                     },
-                    icon: const Icon(Icons.check, size: 16),
+                    icon: const Icon(Icons.undo, size: 16),
                     label: const Text('Undo Point'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.grey,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: Colors.grey[700],
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 12,
+                      ),
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      int changeId =
+                          controller.wsController.serverId ==
+                              controller.wsController.matchConfig!.player1.id
+                          ? controller.wsController.matchConfig!.player2.id
+                          : controller.wsController.matchConfig!.player1.id;
+
+                      controller.wsController.setOnServPlayer(changeId);
+                    },
+                    icon: const Icon(Icons.change_circle_outlined, size: 16),
+                    label: const Text('Change Serv'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blueGrey,
                       foregroundColor: Colors.white,
                       disabledBackgroundColor: Colors.grey[700],
                       padding: const EdgeInsets.symmetric(

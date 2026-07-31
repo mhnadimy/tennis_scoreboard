@@ -51,6 +51,7 @@ class WebSocketController extends GetxController {
       case MessageType.scoreUpdate:
         final data = message.data!;
         _score.value = TennisScore.fromJson(data['score'] as Map<String, dynamic>);
+
         _currentServerId.value = data['serverId'] as int;
         break;
       case MessageType.matchStats:

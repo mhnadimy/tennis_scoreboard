@@ -8,6 +8,7 @@ import 'package:tennis_scoreboard/controller/websocket.controller.dart';
 class ScoreController extends GetxController {
   final WebSocketController wsController = Get.find<WebSocketController>();
   bool _isReconnecting = false;
+  int reconnectCount = 0;
   RxList<PointType> pointTypes = <PointType>[
     PointType.ace,
     PointType.winner,
@@ -25,6 +26,11 @@ class ScoreController extends GetxController {
   Rx<ServeNumber> serveNumber = ServeNumber.first.obs;
   RxInt winnerId = 0.obs;
 
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
   @override
   void onInit() {
     super.onInit();
@@ -35,6 +41,7 @@ class ScoreController extends GetxController {
           wsController.connectToServer("localhost", 8080);
           _isReconnecting = false;
         });
+
       }
     });
   }

@@ -3,10 +3,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared/shared.dart';
+import 'package:tennis_scoreboard/controller/settingController.dart';
 import 'package:tennis_scoreboard/controller/websocket.controller.dart';
 
 class ScoreController extends GetxController {
   final WebSocketController wsController = Get.find<WebSocketController>();
+  final SettingsController settingsCtrl = Get.find<SettingsController>();
   bool _isReconnecting = false;
   int reconnectCount = 0;
   RxList<PointType> pointTypes = <PointType>[
@@ -31,6 +33,7 @@ class ScoreController extends GetxController {
   void dispose() {
     super.dispose();
   }
+
   @override
   void onInit() {
     super.onInit();
@@ -38,13 +41,20 @@ class ScoreController extends GetxController {
       if (!connected && !_isReconnecting) {
         _isReconnecting = true;
         Future.delayed(Duration(seconds: 3), () {
-          wsController.connectToServer("localhost", 8080);
+          // ★ از آدرس ذخیره‌شده استفاده کنید ★
+          String address = settingsCtrl.serverAddress.value;
+          if (address.isNotEmpty) {
+            wsController.connectToServer(address, 8080);
+          } else {
+            // اگر آدرسی ذخیره نشده، شاید بهتر باشد کاربر را به صفحه تنظیمات هدایت کنید
+            Get.snackbar('خطا', 'آدرس سرور تنظیم نشده است');
+          }
           _isReconnecting = false;
         });
-
       }
     });
   }
+
 
   void setServer(ServeNumber serve) {
     serveNumber.value = serve;

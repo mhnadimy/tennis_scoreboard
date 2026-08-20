@@ -33,11 +33,14 @@ class ScoreView extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-              Text(
-                name,
-                overflow: TextOverflow.ellipsis,
-                style: Get.textTheme.headlineSmall?.copyWith(
-                  color: Colors.black,
+              Flexible(
+                child: Text(
+                  name,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: Get.textTheme.headlineSmall?.copyWith(
+                    color: Colors.black,
+                  ),
                 ),
               ),
             ],

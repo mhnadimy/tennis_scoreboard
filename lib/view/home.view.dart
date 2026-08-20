@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class HomeView extends StatelessWidget {
   HomeView({super.key});
 
-  final controller = Get.put(HomeController());
+  final controller = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {

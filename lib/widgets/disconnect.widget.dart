@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tennis_scoreboard/components/config.provider.dart';
 import 'package:tennis_scoreboard/controller/home.controller.dart';
+import 'package:tennis_scoreboard/view/config.view.dart';
 
 class DisconnectWidget extends StatelessWidget {
   DisconnectWidget({super.key});
@@ -30,7 +32,7 @@ class DisconnectWidget extends StatelessWidget {
           const SizedBox(height: 32),
           ElevatedButton.icon(
             onPressed: () {
-              ctrl.connectToServer();
+              ctrl.toggleConnect();
             },
             icon: const Icon(Icons.wifi),
             label: const Text('Connect'),
@@ -40,6 +42,28 @@ class DisconnectWidget extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
             ),
           ),
+          TextButton.icon(
+            onPressed: () async {
+              // ConfigProvider conf = ConfigProvider();
+              // String? server = await conf.getServer();
+              //   if(server != null){
+              //     ctrl.changeServer(server);
+              //     ctrl.connectToServer();
+              //   }else{
+                  // Get.toNamed("/config");
+                  showDialog(
+                    context: Get.context!,
+                    builder: (context) => ConfigView(),
+                  );
+
+            },
+            icon: const Icon(Icons.settings),
+            label: Text("Config"),
+          ),
+          ElevatedButton(onPressed: ()async {
+            ConfigProvider conf = ConfigProvider();
+            print(await conf.getServer());
+          }, child: Text("data"))
         ],
       ),
     );

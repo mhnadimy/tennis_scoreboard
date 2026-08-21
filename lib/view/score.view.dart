@@ -72,7 +72,8 @@ class ScoreView extends StatelessWidget {
             Row(
               children: [
                 IconButton(onPressed: (){
-                  Get.offAndToNamed("/");
+                  // Get.offAndToNamed("/");
+                  Get.back();
                 }, icon: Icon(Icons.arrow_back_ios)),
                 Obx(
                       () => Container(

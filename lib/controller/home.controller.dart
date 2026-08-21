@@ -45,7 +45,7 @@ class HomeController extends GetxController {
       if (addr.isNotEmpty) {
         wsController.connectToServer(addr, 8080);
       } else {
-        Get.snackbar('خطا', 'لطفا ابتدا در صفحه تنظیمات آدرس را وارد کنید');
+        // Get.snackbar('خطا', 'لطفا ابتدا در صفحه تنظیمات آدرس را وارد کنید');
       }
     }
   }

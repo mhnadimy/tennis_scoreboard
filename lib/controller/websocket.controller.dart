@@ -14,14 +14,14 @@ class WebSocketController extends GetxController {
 
   final Rx<MatchConfig?> _config = Rx<MatchConfig?>(null);
   final Rx<TennisScore?> _score = Rx<TennisScore?>(null);
-  MatchStats? _stats;
+  final Rx<MatchStats?> _stats = Rx<MatchStats?>(null);
   RxInt _currentServerId = 1.obs;
 
   MatchConfig? get matchConfig => _config.value;
 
   TennisScore? get tennisScore => _score.value;
 
-  MatchStats? get matchStats => _stats;
+  MatchStats? get matchStats => _stats.value;
 
   RxBool _isMatchFinished = false.obs;
 
@@ -62,12 +62,17 @@ class WebSocketController extends GetxController {
         _currentServerId.value = data['serverId'] as int;
         break;
       case MessageType.matchStats:
-        _stats = MatchStats.fromJson(message.data!);
+        _stats.value = MatchStats.fromJson(message.data!);
+        print("update");
+        break;
       case MessageType.error:
         print("Error detected");
         break;
       case MessageType.matchEnd:
         _isMatchFinished.value = true;
+      case MessageType.pointRecorded:
+        _stats.value = MatchStats.fromJson(message.data!['stats']);
+        break;
       default:
         break;
     }

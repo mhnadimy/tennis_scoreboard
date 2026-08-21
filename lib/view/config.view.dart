@@ -5,7 +5,6 @@ import '../controller/config.controller.dart';
 
 class ConfigView extends StatelessWidget {
   ConfigView({super.key});
-  // final controller = Get.put(ConfigController());
   final controller = Get.find<ConfigController>();
 
   textfiledArea(String hint,String label){
@@ -35,6 +34,7 @@ class ConfigView extends StatelessWidget {
         children: [
           TextField(
             controller: controller.hostController,
+            keyboardType: TextInputType.numberWithOptions(signed: true,decimal: true),
             decoration: InputDecoration(
               labelText: 'Server Host',
               border: OutlineInputBorder(

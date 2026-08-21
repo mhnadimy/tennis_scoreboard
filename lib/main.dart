@@ -37,8 +37,8 @@ class MyApp extends StatelessWidget {
           surface: Color(0xFF1E1E1E),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF1E1E1E),
-          elevation: 2,
+          backgroundColor: Color(0xFF121212),
+          elevation: 0,
         ),
         cardColor: const Color(0xFF1E1E1E),
         dividerColor: Colors.grey,

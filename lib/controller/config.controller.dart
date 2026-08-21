@@ -2,20 +2,38 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tennis_scoreboard/controller/settingController.dart';
 
-class ConfigController extends GetxController {
-  final SettingsController settingsCtrl = Get.find();
-  TextEditingController hostController = TextEditingController();
+import '../components/config.provider.dart';
 
-  @override void onInit() {
+class ConfigController extends GetxController {
+  final provider = ConfigProvider();
+  // به جای TextEditingController از RxString استفاده کنید
+  final RxString serverAddress = ''.obs;
+  final TextEditingController hostController = TextEditingController();
+
+  @override
+  void onInit() {
     super.onInit();
-    hostController.text = settingsCtrl.serverAddress.value; // Bind directly
+    getServer();
+    // هر وقت serverAddress تغییر کرد، hostController را به‌روز کن
+    ever(serverAddress, (String value) {
+      hostController.text = value;
+    });
   }
 
-  void setServer() async {
-    if(hostController.text.isNotEmpty) {
-      await settingsCtrl.provider.setServer(hostController.text);
-      settingsCtrl.serverAddress.value = hostController.text; // UPDATE reactive state
-      Get.snackbar("Success", "Saved");
+  getServer() async {
+    final serv = await provider.getServer();
+    if (serv != null) {
+      serverAddress.value = serv; // این کار باعث می‌شود ever اجرا شود و hostController به‌روز شود
     }
   }
+
+  setServer() async {
+    if (hostController.text.isNotEmpty) {
+      await provider.setServer(hostController.text);
+      serverAddress.value = hostController.text; // هم‌اهنگ‌سازی
+      final SettingsController stg = Get.find();
+      stg.load();
+    }
+  }
+// ...
 }

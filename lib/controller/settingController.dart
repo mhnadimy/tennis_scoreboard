@@ -13,4 +13,7 @@ class SettingsController extends GetxController {
     String? s = await provider.getServer();
     if(s != null) serverAddress.value = s;
   }
+  Future<void> setServer(String server) async {
+    await provider.setServer(server);
+  }
 }

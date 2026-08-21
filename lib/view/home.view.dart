@@ -3,6 +3,8 @@ import 'package:tennis_scoreboard/controller/home.controller.dart';
 import 'package:tennis_scoreboard/widgets/disconnect.widget.dart';
 import 'package:get/get.dart';
 
+import 'config.view.dart';
+
 class HomeView extends StatelessWidget {
   HomeView({super.key});
 
@@ -11,6 +13,45 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            onPressed: () {
+              Get.dialog(
+                AlertDialog.adaptive(
+                  title: Text("Information"),
+                  icon: Icon(Icons.info_outline),
+                  content: Column(
+                    children: [
+                      Text(
+                        "Server Address : ${controller.settingsCtrl.serverAddress.value}",
+                      ),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () {
+                        Get.back();
+                      },
+                      child: Text("Close"),
+                    ),
+                  ],
+                ),
+              );
+            },
+            icon: Icon(Icons.info_outline),
+          ),
+          IconButton(
+            onPressed: () {
+              showDialog(
+                context: Get.context!,
+                builder: (context) => ConfigView(),
+              );
+            },
+            icon: Icon(Icons.settings_outlined),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Obx(
           () => controller.isConnected.value

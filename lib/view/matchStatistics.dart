@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tennis_scoreboard/controller/home.controller.dart';
-
-import '../controller/websocket.controller.dart';
-
 class StatisticView extends StatelessWidget{
   StatisticView({super.key});
 
@@ -86,8 +83,8 @@ class StatisticView extends StatelessWidget{
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF2196F3),
-              fontSize: 13,
+              color: Colors.blue,
+              fontSize: 20,
             ),
           ),
         ),
@@ -104,8 +101,8 @@ class StatisticView extends StatelessWidget{
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF9C27B0),
-              fontSize: 13,
+              color: Colors.red,
+              fontSize: 20,
             ),
           ),
         ),

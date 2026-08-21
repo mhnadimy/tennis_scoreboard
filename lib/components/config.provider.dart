@@ -2,7 +2,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ConfigProvider{
 
-
   final asyncPrefs = SharedPreferencesAsync();
   Future<String?> getServer() async {
     return await asyncPrefs.getString("server");

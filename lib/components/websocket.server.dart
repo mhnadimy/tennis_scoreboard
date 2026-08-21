@@ -22,7 +22,6 @@ class WebSocketClient {
     try {
       final uri = Uri.parse('ws://$host:$port');
       _channel = WebSocketChannel.connect(uri);
-
       _channel!.stream.listen(
             (message) {
           try {

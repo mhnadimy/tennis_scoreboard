@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tennis_scoreboard/components/config.provider.dart';
 import 'package:tennis_scoreboard/controller/home.controller.dart';
 import 'package:tennis_scoreboard/view/config.view.dart';
 
@@ -60,10 +59,7 @@ class DisconnectWidget extends StatelessWidget {
             icon: const Icon(Icons.settings),
             label: Text("Config"),
           ),
-          ElevatedButton(onPressed: ()async {
-            ConfigProvider conf = ConfigProvider();
-            print(await conf.getServer());
-          }, child: Text("data"))
+
         ],
       ),
     );

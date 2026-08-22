@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:tennis_scoreboard/controller/home.controller.dart';
 import 'package:tennis_scoreboard/widgets/disconnect.widget.dart';
@@ -70,24 +72,42 @@ class HomeView extends StatelessWidget {
                         ? Column(
                             spacing: 8,
                             children: [
-                              ElevatedButton.icon(
-                                onPressed: () {
-                                  if (controller.wsController.matchConfig !=
-                                      null) {
-                                    Get.toNamed("/score");
-                                  }
-                                },
-                                icon: const Icon(Icons.sports_tennis),
-                                label: const Text('Start Match'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF2196F3),
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 32,
-                                    vertical: 16,
+                              if (Platform.isAndroid || Platform.isIOS)
+                                ElevatedButton.icon(
+                                  onPressed: () {
+                                    if (controller.wsController.matchConfig !=
+                                        null) {
+                                      Get.toNamed("/score");
+                                    }
+                                  },
+                                  icon: const Icon(Icons.sports_tennis),
+                                  label: const Text('Start Match'),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF2196F3),
+                                    foregroundColor: Colors.white,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 32,
+                                      vertical: 16,
+                                    ),
                                   ),
                                 ),
-                              ),
+
+                              if (Platform.isMacOS || Platform.isWindows)
+                                ElevatedButton.icon(
+                                  onPressed: () {},
+                                  label: Text("ScoreBoard"),
+                                  icon: Icon(Icons.sports_tennis),
+                                  style: ElevatedButton.styleFrom(
+                                    // backgroundColor: const Color(0xFF2196F3),
+                                    backgroundColor: Colors.blue,
+                                    foregroundColor: Colors.white,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 32,
+                                      vertical: 16,
+                                    ),
+                                  ),
+                                ),
+
                               ElevatedButton.icon(
                                 onPressed: () {
                                   if (controller.wsController.matchConfig !=
